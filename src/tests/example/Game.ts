@@ -21,7 +21,9 @@ import { SoundSystem } from './systems/SoundSystem';
 import { RenderSystem } from './systems/RenderSystem';
 import { resolve } from 'path';
 
-const spawnEntity = (world: World, components: unknown[]): number => {
+type EcsComponent = object & { call?: never };
+
+const spawnEntity = (world: World, components: ReadonlyArray<EcsComponent>): number => {
 	const entity = world.createEntity();
 	for (const component of components) world.addComponent(entity, component);
 	return entity;
