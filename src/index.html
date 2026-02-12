@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>ecs-example-arkanoid</title>
+	</head>
+	<body>
+		<main class="layout">
+			<section class="hud">
+				<h1>Arkanoid (ECS + Pixi + TypeScript)</h1>
+				<div class="hud-row">
+					<span>Игрок: <strong id="playerName">-</strong></span>
+					<span>Очки раунда: <strong id="roundScore">0</strong></span>
+				</div>
+				<p class="hint">Desktop: стрелки/A-D + пробел. Mobile: касание и ведение пальцем.</p>
+			</section>
+
+			<section class="game-wrap">
+				<div id="gameRoot" class="game-root"></div>
+			</section>
+		</main>
+
+		<div id="overlay" class="overlay visible">
+			<div id="startCard" class="card">
+				<h2>Новый раунд</h2>
+				<label for="nameInput">Имя игрока</label>
+				<input id="nameInput" maxlength="24" placeholder="Введите имя" />
+				<button id="startBtn">Начать</button>
+			</div>
+
+			<div id="resultCard" class="card hidden">
+				<h2 id="resultTitle">Раунд завершен</h2>
+				<p>Очки раунда: <strong id="resultScore">0</strong></p>
+				<h3>Топ 5 игроков</h3>
+				<ol id="topList"></ol>
+				<button id="newRoundBtn">Новый раунд</button>
+			</div>
+		</div>
+	</body>
+</html>
